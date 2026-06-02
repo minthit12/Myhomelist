@@ -1,42 +1,59 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>အိမ်အသုံးစာရင်း</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; margin: 0; padding: 20px; padding-bottom: 350px; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #3b5998; text-align: center; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        input:focus { border-color: #3b5998; outline: none; }
+        button { width: 100%; padding: 15px; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; background: #3b5998; color: white; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>အိမ်အသုံးစာရင်း</h2>
+        <div class="input-group">
+            <label>ရက်စွဲ</label>
+            <input type="date" id="date">
+        </div>
+        <div class="input-group">
+            <label>အကြောင်းအရာ</label>
+            <input type="text" id="item" placeholder="ဥပမာ - ဆန်ဖိုး">
+        </div>
+        <div class="input-group">
+            <label>အမျိုးအစား</label>
+            <select id="type">
+                <option value="expense">အသုံးစရိတ် (-)</option>
+                <option value="income">ဝင်ငွေ (+)</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>ငွေပမာဏ</label>
+            <input type="number" id="amount" placeholder="0.00">
+        </div>
+        <button onclick="addData()">စာရင်းသွင်းရန်</button>
+    </div>
 
-    function renderNameReport() {
-        const container = document.getElementById('nameListBody');
-        const grouped = {};
-        db.forEach(item => {
-            if(!grouped[item.name]) grouped[item.name] = { total: 0, items: [] };
-            grouped[item.name].total += (item.type === 'ဝင်ငွေ' ? item.amount : -item.amount);
-            grouped[item.name].items.push(item);
-        });
-        let html = '';
-        for(let name in grouped) {
-            html += `<div class="list-group"><div class="list-header" onclick="toggleNested(this)"><span>${name}</span><span>${grouped[name].total.toLocaleString()} ကျပ်</span></div><div class="list-content">` + 
-                grouped[name].items.map(i => `<div style="border-bottom:1px solid #eee; padding:8px;">${i.date.split('-').reverse().join('.')} | ${i.detail} | ${i.type} | ${i.amount.toLocaleString()}</div>`).join('') + 
-                `</div></div>`;
+    <script>
+        document.getElementById('date').valueAsDate = new Date();
+
+        function addData() {
+            const item = document.getElementById('item').value;
+            const amount = document.getElementById('amount').value;
+            if(!item || !amount) {
+                alert("အချက်အလက် ပြည့်စုံအောင် ဖြည့်ပါ");
+                return;
+            }
+            alert("စာရင်းသွင်းပြီးပါပြီ - " + item + " (" + amount + ")");
+            document.getElementById('item').value = "";
+            document.getElementById('amount').value = "";
         }
-        container.innerHTML = html || "စာရင်းမရှိသေးပါ။";
-    }
-
-    function renderDetailReport() {
-        const container = document.getElementById('detailListBody');
-        const grouped = {};
-        db.forEach(item => {
-            if(!grouped[item.detail]) grouped[item.detail] = { total: 0, items: [] };
-            grouped[item.detail].total += (item.type === 'ဝင်ငွေ' ? item.amount : -item.amount);
-            grouped[item.detail].items.push(item);
-        });
-        let html = '';
-        for(let detail in grouped) {
-            html += `<div class="list-group"><div class="list-header" onclick="toggleNested(this)"><span>${detail || 'အကြောင်းအရာမရှိ'}</span><span>${grouped[detail].total.toLocaleString()} ကျပ်</span></div><div class="list-content">` + 
-                grouped[detail].items.map(i => `<div style="border-bottom:1px solid #eee; padding:8px;">${i.date.split('-').reverse().join('.')} | ${i.name} | ${i.type} | ${i.amount.toLocaleString()}</div>`).join('') + 
-                `</div></div>`;
-        }
-        container.innerHTML = html || "စာရင်းမရှိသေးပါ။";
-    }
-
-    function toggleNested(headerEl) {
-        const content = headerEl.nextElementSibling;
-        content.style.display = (content.style.display === 'block') ? 'none' : 'block';
-    }
-</script>
+    </script>
 </body>
 </html>
